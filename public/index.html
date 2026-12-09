@@ -1544,8 +1544,8 @@ function dayMapSvg(idx){
       DAYS.forEach(function(d){
         d.items.forEach(function(it){
           if(!it.mc && !it.mcalt) return;
-          var nm = it.name.replace(/^(→ |入住 |取车 → |退房 · 出发 → |（可选）|（顺路）|午餐 · |→ )/g,'').replace(/<[^>]+>/g,'');
-          html += '<tr><td>'+d.date.slice(5).replace('-','/')+'</td><td>'+nm+'</td><td class="c">'+(it.mc ? it.mc : '<span style="font-family:inherit;font-size:12px;white-space:normal;color:var(--ink2)">'+it.mcalt+'</span>')+'</td></tr>';
+          var nm = it.name, rx=/^(→ |入住 |取车 → |退房 · 出发 → |（可选）|（顺路）|午餐 · )/; while(rx.test(nm)) nm=nm.replace(rx,'');
+          html += '<tr><td>'+d.date.slice(5).replace('-','/')+'</td><td>'+nm+'</td>'+(it.mc ? '<td class="c">'+it.mc+'</td>' : '<td style="font-size:12px">'+it.mcalt+'</td>')+'</tr>';
         });
       });
       html += '</table></div><div class="tip" style="margin-top:8px">码来自 japanmapcode.com（按日本 MAPCODE 编码规则，用各地点的坐标换算）。少数地点没有公开坐标可换，就改给电话或地址。</div>';
